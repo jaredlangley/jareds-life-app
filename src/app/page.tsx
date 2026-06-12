@@ -7,6 +7,8 @@ import { createClient } from "@/lib/supabaseClient";
 type Category =
   | "Work"
   | "Church"
+  | "Meeting"
+  | "Youth"
   | "Rehearsal"
   | "Song Practice"
   | "Bible"
@@ -43,6 +45,8 @@ type EventItem = {
   songs: SongItem[];
   scriptures: string[];
   bibleNotes: string;
+  googleCalendarEventId?: string;
+  syncedToGoogle?: boolean;
 };
 
 type RoutineItem = {
@@ -58,6 +62,8 @@ type RoutineItem = {
 const eventCategoryColors: Record<Category, string> = {
   Work: "bg-red-500",
   Church: "bg-blue-500",
+  Meeting: "bg-cyan-500",
+  Youth: "bg-indigo-500",
   Rehearsal: "bg-blue-600",
   "Song Practice": "bg-purple-500",
   Bible: "bg-yellow-500",
@@ -81,6 +87,8 @@ const routineCategoryColors: Record<RoutineCategory, string> = {
 const eventCategories: Category[] = [
   "Work",
   "Church",
+  "Meeting",
+  "Youth",
   "Rehearsal",
   "Song Practice",
   "Bible",
@@ -293,6 +301,64 @@ export default function LifeApp() {
     return user?.id;
   }
 
+  async function connectGoogleCalendar() {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      alert("Please login first.");
+      return;
+    }
+
+    window.location.href = `/api/google/connect?userId=${user.id}`;
+  }
+
+  async function syncEventToGoogle(event: EventItem) {
+    const userId = await getUserId();
+
+    if (!userId) return;
+
+    const response = await fetch("/api/google/sync-event", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId,
+        eventId: event.id,
+        title: event.title,
+        description: event.description,
+        date: event.date,
+        startTime: event.startTime,
+        endTime: event.endTime,
+        category: event.category,
+        googleCalendarEventId: event.googleCalendarEventId || "",
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      alert(data.error || "Could not sync event.");
+      return;
+    }
+
+    setEvents((current) =>
+      current.map((item) =>
+        item.id === event.id
+          ? {
+              ...item,
+              googleCalendarEventId: data.googleEventId || item.googleCalendarEventId,
+              syncedToGoogle: true,
+            }
+          : item
+      )
+    );
+
+    alert("Event synced to Google Calendar.");
+  }
+
   async function loadData() {
     setIsLoadingData(true);
 
@@ -334,6 +400,8 @@ export default function LifeApp() {
         songs: event.songs || [],
         scriptures: event.scriptures || [],
         bibleNotes: event.bible_notes || "",
+        googleCalendarEventId: event.google_calendar_event_id || "",
+        syncedToGoogle: event.synced_to_google || false,
       })
     );
 
@@ -602,6 +670,8 @@ export default function LifeApp() {
                 songs: row.songs,
                 scriptures: row.scriptures,
                 bibleNotes: row.bible_notes,
+                googleCalendarEventId: event.googleCalendarEventId,
+                syncedToGoogle: event.syncedToGoogle,
               }
             : event
         )
@@ -626,6 +696,8 @@ export default function LifeApp() {
         songs: data.songs || [],
         scriptures: data.scriptures || [],
         bibleNotes: data.bible_notes || "",
+        googleCalendarEventId: data.google_calendar_event_id || "",
+        syncedToGoogle: data.synced_to_google || false,
       };
 
       setEvents((current) => [...current, newEvent]);
@@ -883,6 +955,13 @@ export default function LifeApp() {
                 + Add Routine
               </button>
             ) : (
+              <button
+                onClick={connectGoogleCalendar}
+                className="rounded-xl bg-blue-500 px-4 py-2 font-semibold text-white"
+              >
+                Connect Google Calendar
+              </button>
+
               <button
                 onClick={openAddEventForm}
                 className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
@@ -1179,7 +1258,14 @@ export default function LifeApp() {
               <p className="mb-2 text-neutral-400">
                 {selectedEvent.date} • {selectedEvent.startTime} - {selectedEvent.endTime}
               </p>
-              <p className="mb-4 text-neutral-400">{selectedEvent.category} • Fixed Event</p>
+              <p className="mb-2 text-neutral-400">{selectedEvent.category} • Fixed Event</p>
+
+              {selectedEvent.syncedToGoogle && (
+                <p className="mb-4 inline-block rounded-full bg-blue-500 px-3 py-1 text-xs font-semibold text-white">
+                  Synced to Google Calendar
+                </p>
+              )}
+
               <p className="mb-4">{selectedEvent.description || "No description added."}</p>
 
               {selectedEvent.details.length > 0 && (
@@ -1225,10 +1311,19 @@ export default function LifeApp() {
                 </div>
               )}
 
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button
+                  onClick={() => syncEventToGoogle(selectedEvent)}
+                  className="rounded-xl bg-blue-500 px-4 py-2 font-semibold text-white"
+                >
+                  {selectedEvent.syncedToGoogle
+                    ? "Update Google Calendar"
+                    : "Sync to Google Calendar"}
+                </button>
+
                 <button
                   onClick={() => openEditEventForm(selectedEvent)}
-                  className="rounded-xl bg-blue-500 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-4 py-2 font-semibold"
                 >
                   Edit
                 </button>
