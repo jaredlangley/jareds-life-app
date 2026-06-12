@@ -955,19 +955,21 @@ export default function LifeApp() {
                 + Add Routine
               </button>
             ) : (
-              <button
-                onClick={connectGoogleCalendar}
-                className="rounded-xl bg-blue-500 px-4 py-2 font-semibold text-white"
-              >
-                Connect Google Calendar
-              </button>
+              <>
+                <button
+                  onClick={connectGoogleCalendar}
+                  className="rounded-xl bg-blue-500 px-4 py-2 font-semibold text-white"
+                >
+                  Connect Google Calendar
+                </button>
 
-              <button
-                onClick={openAddEventForm}
-                className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
-              >
-                + Add Event
-              </button>
+                <button
+                  onClick={openAddEventForm}
+                  className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                >
+                  + Add Event
+                </button>
+              </>
             )}
           </div>
         </section>
