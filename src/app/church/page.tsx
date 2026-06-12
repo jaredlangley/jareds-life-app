@@ -377,7 +377,7 @@ export default function ChurchPage() {
     const spotifyEmbed = getSpotifyEmbedUrl(song.spotifyLink);
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4">
         {song.guideTrackUrl && (
           <div>
             <h3 className="mb-2 font-semibold">Guide Track</h3>
@@ -390,7 +390,7 @@ export default function ChurchPage() {
                 href={song.guideTrackUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="inline-block rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
               >
                 Open Guide Track
               </a>
@@ -410,7 +410,7 @@ export default function ChurchPage() {
                 href={song.backingTrackUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="inline-block rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
               >
                 Open Backing Track
               </a>
@@ -435,7 +435,7 @@ export default function ChurchPage() {
             <h3 className="mb-2 font-semibold">Spotify</h3>
             <iframe
               src={spotifyEmbed}
-              className="h-40 w-full rounded-xl"
+              className="h-32 w-full rounded-xl sm:h-40"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
             />
@@ -474,20 +474,20 @@ export default function ChurchPage() {
     }
 
     return (
-      <div className="mb-4 rounded-xl bg-neutral-800 p-4">
+      <div className="mb-4 rounded-xl bg-neutral-800 p-3 sm:p-4">
         <p className="mb-3 font-semibold">Chord Chart</p>
         <a
           href={song.chordChartUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-block rounded-xl bg-blue-500 px-4 py-2 font-semibold"
+          className="inline-block rounded-xl bg-blue-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold"
         >
           Open Chord Chart
         </a>
 
         <iframe
           src={song.chordChartUrl}
-          className="mt-4 h-[70vh] w-full rounded-xl bg-white"
+          className="mt-4 h-[60vh] sm:h-[70vh] w-full rounded-xl bg-white"
         />
       </div>
     );
@@ -496,8 +496,8 @@ export default function ChurchPage() {
   if (isLoadingData) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-neutral-950 text-white">
-        <div className="rounded-2xl bg-neutral-900 p-6 text-center">
-          <h1 className="text-2xl font-bold">Loading Church App...</h1>
+        <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-center">
+          <h1 className="text-lg font-bold sm:text-xl sm:text-2xl">Loading Church App...</h1>
           <p className="mt-2 text-neutral-400">Getting your cloud data</p>
         </div>
       </main>
@@ -505,37 +505,37 @@ export default function ChurchPage() {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-950 p-4 text-white">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-6">
-          <h1 className="text-3xl font-bold">Church App</h1>
+    <main className="min-h-screen bg-neutral-950 px-3 py-4 text-white sm:p-4">
+      <div className="mx-auto w-full max-w-6xl">
+        <header className="mb-4 sm:mb-6">
+          <h1 className="text-lg font-bold sm:text-xl sm:text-2xl sm:text-3xl">Church App</h1>
           <p className="text-neutral-400">
             Rehearsals, songs, chord charts and tracks
           </p>
         </header>
 
-        <nav className="mb-6 flex gap-2">
-          <Link href="/" className="rounded-xl bg-neutral-800 px-4 py-2">
+        <nav className="mb-4 flex flex-wrap gap-2 sm:mb-6">
+          <Link href="/" className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base">
             Life
           </Link>
 
           <Link
             href="/church"
-            className="rounded-xl bg-white px-4 py-2 text-black"
+            className="rounded-xl bg-white px-3 py-2 text-sm sm:px-4 sm:text-base text-black"
           >
             Church
           </Link>
 
-          <Link href="/bible" className="rounded-xl bg-neutral-800 px-4 py-2">
+          <Link href="/bible" className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base">
             Bible
           </Link>
         </nav>
 
-        <section className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mb-4 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex gap-2">
             <button
               onClick={() => setActiveTab("events")}
-              className={`rounded-xl px-4 py-2 ${
+              className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
                 activeTab === "events"
                   ? "bg-white text-black"
                   : "bg-neutral-800"
@@ -546,7 +546,7 @@ export default function ChurchPage() {
 
             <button
               onClick={() => setActiveTab("songs")}
-              className={`rounded-xl px-4 py-2 ${
+              className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
                 activeTab === "songs"
                   ? "bg-white text-black"
                   : "bg-neutral-800"
@@ -559,7 +559,7 @@ export default function ChurchPage() {
           {activeTab === "songs" && (
             <button
               onClick={openAddSongForm}
-              className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+              className="rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
             >
               + Add Song
             </button>
@@ -567,20 +567,20 @@ export default function ChurchPage() {
         </section>
 
         {activeTab === "events" && (
-          <section className="space-y-4">
+          <section className="space-y-3 sm:space-y-4">
             {events.length === 0 && (
-              <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+              <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                 No church, rehearsal, or song practice events yet.
               </div>
             )}
 
             {events.map((event) => (
-              <div key={event.id} className="rounded-2xl bg-neutral-900 p-5">
+              <div key={event.id} className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
                 <p className="text-sm text-neutral-400">
                   {event.date} • {event.startTime} - {event.endTime}
                 </p>
 
-                <h2 className="mb-2 text-2xl font-bold">{event.title}</h2>
+                <h2 className="mb-2 text-lg font-bold sm:text-xl sm:text-2xl">{event.title}</h2>
                 <p className="mb-4 text-neutral-400">{event.category}</p>
 
                 {event.description && (
@@ -602,7 +602,7 @@ export default function ChurchPage() {
                         return (
                           <div
                             key={index}
-                            className="rounded-xl bg-neutral-800 p-4"
+                            className="rounded-xl bg-neutral-800 p-3 sm:p-4"
                           >
                             <p className="font-semibold">{song.name}</p>
 
@@ -637,9 +637,9 @@ export default function ChurchPage() {
         )}
 
         {activeTab === "songs" && (
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {songs.length === 0 && (
-              <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+              <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                 No songs saved yet. Add your first song.
               </div>
             )}
@@ -648,9 +648,9 @@ export default function ChurchPage() {
               <button
                 key={song.id}
                 onClick={() => setSelectedSong(song)}
-                className="rounded-2xl bg-neutral-900 p-5 text-left hover:bg-neutral-800"
+                className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5 text-left hover:bg-neutral-800"
               >
-                <h2 className="text-xl font-bold">{song.name}</h2>
+                <h2 className="text-lg font-bold sm:text-xl">{song.name}</h2>
 
                 <p className="mb-3 text-neutral-400">
                   Key: {song.defaultKey || "Not set"}
@@ -697,9 +697,9 @@ export default function ChurchPage() {
         )}
 
         {isSongFormOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-6">
-              <h2 className="mb-4 text-2xl font-bold">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
+              <h2 className="mb-4 text-lg font-bold sm:text-xl sm:text-2xl">
                 {editingSong ? "Edit Song" : "Add Song"}
               </h2>
 
@@ -848,7 +848,7 @@ export default function ChurchPage() {
                 <button
                   onClick={saveSong}
                   disabled={isUploading}
-                  className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black disabled:opacity-50"
+                  className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black disabled:opacity-50"
                 >
                   {isUploading ? "Uploading..." : "Save Song"}
                 </button>
@@ -859,7 +859,7 @@ export default function ChurchPage() {
                     setEditingSong(null);
                     setSongForm(emptySongForm);
                   }}
-                  className="rounded-xl bg-neutral-700 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Cancel
                 </button>
@@ -869,9 +869,9 @@ export default function ChurchPage() {
         )}
 
         {selectedSong && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-neutral-900 p-6">
-              <h2 className="mb-2 text-2xl font-bold">{selectedSong.name}</h2>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
+              <h2 className="mb-2 text-lg font-bold sm:text-xl sm:text-2xl">{selectedSong.name}</h2>
 
               <p className="mb-4 text-neutral-400">
                 Key: {selectedSong.defaultKey || "Not set"}
@@ -893,21 +893,21 @@ export default function ChurchPage() {
               <div className="mt-4 grid gap-2 sm:grid-cols-3">
                 <button
                   onClick={() => openEditSongForm(selectedSong)}
-                  className="rounded-xl bg-blue-500 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-blue-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Edit Song
                 </button>
 
                 <button
                   onClick={() => deleteSong(selectedSong.id)}
-                  className="rounded-xl bg-red-500 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-red-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Delete Song
                 </button>
 
                 <button
                   onClick={() => setSelectedSong(null)}
-                  className="rounded-xl bg-white px-4 py-3 font-semibold text-black"
+                  className="rounded-xl bg-white px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Close
                 </button>

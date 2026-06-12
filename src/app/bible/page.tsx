@@ -1322,8 +1322,8 @@ export default function BiblePage() {
   if (isLoadingData) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-neutral-950 text-white">
-        <div className="rounded-2xl bg-neutral-900 p-6 text-center">
-          <h1 className="text-2xl font-bold">Loading Bible App...</h1>
+        <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-center">
+          <h1 className="text-lg font-bold sm:text-xl sm:text-2xl">Loading Bible App...</h1>
           <p className="mt-2 text-neutral-400">Getting your cloud notes</p>
         </div>
       </main>
@@ -1331,27 +1331,27 @@ export default function BiblePage() {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-950 p-4 pb-28 text-white">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-6">
-          <h1 className="text-3xl font-bold">Bible App</h1>
+    <main className="min-h-screen bg-neutral-950 px-3 py-4 pb-28 text-white sm:p-4">
+      <div className="mx-auto w-full max-w-6xl">
+        <header className="mb-4 sm:mb-6">
+          <h1 className="text-lg font-bold sm:text-xl sm:text-2xl sm:text-3xl">Bible App</h1>
           <p className="text-neutral-400">
             Sermon notes, scripture actions, Bible reader and recording
           </p>
         </header>
 
-        <nav className="mb-6 flex gap-2">
-          <Link href="/" className="rounded-xl bg-neutral-800 px-4 py-2">
+        <nav className="mb-4 flex flex-wrap gap-2 sm:mb-6">
+          <Link href="/" className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base">
             Life
           </Link>
 
-          <Link href="/church" className="rounded-xl bg-neutral-800 px-4 py-2">
+          <Link href="/church" className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base">
             Church
           </Link>
 
           <Link
             href="/bible"
-            className="rounded-xl bg-white px-4 py-2 text-black"
+            className="rounded-xl bg-white px-3 py-2 text-sm sm:px-4 sm:text-base text-black"
           >
             Bible
           </Link>
@@ -1359,23 +1359,23 @@ export default function BiblePage() {
 
         {activeDockTab === "notes" && (
           <>
-            <section className="mb-6 flex items-center justify-between gap-3">
+            <section className="mb-4 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Notes</h2>
+                <h2 className="text-lg font-bold sm:text-xl sm:text-2xl">Notes</h2>
                 <p className="text-neutral-400">Your sermon notes library</p>
               </div>
 
               <button
                 onClick={openAddNoteForm}
-                className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
               >
                 + New Note
               </button>
             </section>
 
-            <section className="grid gap-4 md:grid-cols-2">
+            <section className="grid gap-3 md:grid-cols-2">
               {sortedNotes.length === 0 && (
-                <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+                <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                   No notes yet. Create your first sermon note.
                 </div>
               )}
@@ -1389,13 +1389,13 @@ export default function BiblePage() {
                   <button
                     key={note.id}
                     onClick={() => setSelectedNote(note)}
-                    className="rounded-2xl bg-neutral-900 p-5 text-left hover:bg-neutral-800"
+                    className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5 text-left hover:bg-neutral-800"
                   >
                     <p className="text-sm text-neutral-400">
                       {new Date(note.createdAt).toLocaleDateString("en-ZA")}
                     </p>
 
-                    <h3 className="text-xl font-bold">{note.sermonTitle}</h3>
+                    <h3 className="text-lg font-bold sm:text-xl">{note.sermonTitle}</h3>
 
                     <p className="mb-1 text-neutral-400">
                       {note.preacher || "No preacher added"}
@@ -1432,15 +1432,15 @@ export default function BiblePage() {
 
         {activeDockTab === "archive" && (
           <section>
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-4 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Sermon Archive</h2>
+                <h2 className="text-lg font-bold sm:text-xl sm:text-2xl">Sermon Archive</h2>
                 <p className="text-neutral-400">Search by title, preacher, scripture, topic, or transcript.</p>
               </div>
 
               <button
                 onClick={openAddNoteForm}
-                className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
               >
                 + New Sermon
               </button>
@@ -1450,31 +1450,31 @@ export default function BiblePage() {
               value={archiveSearch}
               onChange={(event) => setArchiveSearch(event.target.value)}
               placeholder="Search sermons, scriptures, preacher..."
-              className="mb-6 w-full rounded-xl bg-neutral-800 p-4 outline-none"
+              className="mb-4 sm:mb-6 w-full rounded-xl bg-neutral-800 p-3 sm:p-4 outline-none"
             />
 
             <div className="mb-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-neutral-900 p-4">
                 <p className="text-sm text-neutral-400">Total Sermons</p>
-                <p className="text-2xl font-bold">{notes.length}</p>
+                <p className="text-lg font-bold sm:text-xl sm:text-2xl">{notes.length}</p>
               </div>
 
               <div className="rounded-2xl bg-neutral-900 p-4">
                 <p className="text-sm text-neutral-400">With Scripture</p>
-                <p className="text-2xl font-bold">
+                <p className="text-lg font-bold sm:text-xl sm:text-2xl">
                   {notes.filter((note) => findScriptureReferences(`${note.keyScriptures} ${note.body}`).length > 0).length}
                 </p>
               </div>
 
               <div className="rounded-2xl bg-neutral-900 p-4">
                 <p className="text-sm text-neutral-400">Search Results</p>
-                <p className="text-2xl font-bold">{filteredArchiveNotes.length}</p>
+                <p className="text-lg font-bold sm:text-xl sm:text-2xl">{filteredArchiveNotes.length}</p>
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {filteredArchiveNotes.length === 0 && (
-                <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+                <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                   No sermons found.
                 </div>
               )}
@@ -1486,11 +1486,11 @@ export default function BiblePage() {
                   <button
                     key={note.id}
                     onClick={() => setSelectedNote(note)}
-                    className="w-full rounded-2xl bg-neutral-900 p-5 text-left hover:bg-neutral-800"
+                    className="w-full rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5 text-left hover:bg-neutral-800"
                   >
                     <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                       <div>
-                        <h3 className="text-xl font-bold">{note.sermonTitle}</h3>
+                        <h3 className="text-lg font-bold sm:text-xl">{note.sermonTitle}</h3>
                         <p className="text-neutral-400">
                           {note.preacher || "No preacher added"} • {new Date(note.createdAt).toLocaleDateString("en-ZA")}
                         </p>
@@ -1533,9 +1533,9 @@ export default function BiblePage() {
 
         {activeDockTab === "bible" && (
           <section>
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-4 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Bible Reader</h2>
+                <h2 className="text-lg font-bold sm:text-xl sm:text-2xl">Bible Reader</h2>
                 <p className="text-neutral-400">
                   KJV
                 </p>
@@ -1543,13 +1543,13 @@ export default function BiblePage() {
 
               <button
                 onClick={addCurrentChapterToNewNote}
-                className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
               >
                 + Add Chapter to Notes
               </button>
             </div>
 
-            <div className="mb-6 grid gap-4 sm:grid-cols-3">
+            <div className="mb-4 sm:mb-6 grid gap-3 sm:grid-cols-3">
               <div>
                 <label className="mb-2 block text-sm text-neutral-400">
                   Translation
@@ -1605,10 +1605,10 @@ export default function BiblePage() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-neutral-900 p-6">
+            <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="text-xl font-bold">
+                  <h3 className="text-lg font-bold sm:text-xl">
                     {selectedBook} {selectedChapter}
                     {getBookWriter(selectedBook) && (
                       <span className="ml-2 text-sm font-normal text-neutral-400">
@@ -1625,14 +1625,14 @@ export default function BiblePage() {
 
                 <button
                   onClick={loadBibleChapter}
-                  className="rounded-xl bg-neutral-800 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Reload
                 </button>
               </div>
 
               {isLoadingBible && (
-                <div className="rounded-xl bg-neutral-800 p-4 text-neutral-400">
+                <div className="rounded-xl bg-neutral-800 p-3 sm:p-4 text-neutral-400">
                   Loading Bible chapter...
                 </div>
               )}
@@ -1644,7 +1644,7 @@ export default function BiblePage() {
               )}
 
               {!isLoadingBible && !bibleError && biblePassage?.verses && (
-                <div className="rounded-xl bg-neutral-950/40 p-4 text-lg leading-9 text-neutral-100">
+                <div className="rounded-xl bg-neutral-950/40 p-4 text-base leading-8 sm:text-lg sm:leading-9 text-neutral-100">
                   {biblePassage.verses.map((verse) => (
                     <button
                       key={`${verse.chapter}-${verse.verse}`}
@@ -1673,9 +1673,9 @@ export default function BiblePage() {
 
         {activeDockTab === "devotionals" && (
           <section>
-            <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mb-4 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h2 className="text-2xl font-bold">Devotionals</h2>
+                <h2 className="text-lg font-bold sm:text-xl sm:text-2xl">Devotionals</h2>
                 <p className="text-neutral-400">
                   Daily devotionals connected to sermon notes and series.
                 </p>
@@ -1683,36 +1683,36 @@ export default function BiblePage() {
 
               <button
                 onClick={() => openAddDevotionalForm()}
-                className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="rounded-xl bg-green-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
               >
                 + New Devotional
               </button>
             </div>
 
-            <div className="mb-6 grid gap-3 sm:grid-cols-3">
+            <div className="mb-4 sm:mb-6 grid gap-3 sm:grid-cols-3">
               <div className="rounded-2xl bg-neutral-900 p-4">
                 <p className="text-sm text-neutral-400">Current Streak</p>
-                <p className="text-2xl font-bold">{currentDevotionalStreak} Day{currentDevotionalStreak === 1 ? "" : "s"}</p>
+                <p className="text-lg font-bold sm:text-xl sm:text-2xl">{currentDevotionalStreak} Day{currentDevotionalStreak === 1 ? "" : "s"}</p>
               </div>
 
               <div className="rounded-2xl bg-neutral-900 p-4">
                 <p className="text-sm text-neutral-400">Active</p>
-                <p className="text-2xl font-bold">{activeDevotionals.length}</p>
+                <p className="text-lg font-bold sm:text-xl sm:text-2xl">{activeDevotionals.length}</p>
               </div>
 
               <div className="rounded-2xl bg-neutral-900 p-4">
                 <p className="text-sm text-neutral-400">Archived</p>
-                <p className="text-2xl font-bold">{archivedDevotionals.length}</p>
+                <p className="text-lg font-bold sm:text-xl sm:text-2xl">{archivedDevotionals.length}</p>
               </div>
             </div>
 
             {todaysDevotional && (
               <button
                 onClick={() => setSelectedDevotional(todaysDevotional)}
-                className="mb-6 w-full rounded-2xl bg-yellow-500 p-5 text-left text-black"
+                className="mb-4 sm:mb-6 w-full rounded-2xl bg-yellow-500 p-4 sm:p-5 text-left text-black"
               >
                 <p className="text-sm font-semibold opacity-80">Today&apos;s Devotional</p>
-                <h3 className="text-2xl font-bold">{todaysDevotional.title}</h3>
+                <h3 className="text-lg font-bold sm:text-xl sm:text-2xl">{todaysDevotional.title}</h3>
                 {todaysDevotional.seriesName && (
                   <p className="mt-1 text-sm font-semibold opacity-80">
                     Series: {todaysDevotional.seriesName}
@@ -1723,13 +1723,13 @@ export default function BiblePage() {
               </button>
             )}
 
-            <div className="mb-6 rounded-2xl bg-neutral-900 p-5">
+            <div className="mb-4 sm:mb-6 rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
               <h3 className="mb-3 text-lg font-bold">Create from Sermon</h3>
               <div className="grid gap-3 md:grid-cols-2">
                 {sortedNotes.slice(0, 6).map((note) => (
                   <div
                     key={note.id}
-                    className="rounded-xl bg-neutral-800 p-4"
+                    className="rounded-xl bg-neutral-800 p-3 sm:p-4"
                   >
                     <button
                       onClick={() => openAddDevotionalForm(note)}
@@ -1760,12 +1760,12 @@ export default function BiblePage() {
               </div>
             </div>
 
-            <div className="mb-6">
-              <h3 className="mb-3 text-xl font-bold">Active Devotionals</h3>
+            <div className="mb-4 sm:mb-6">
+              <h3 className="mb-3 text-lg font-bold sm:text-xl">Active Devotionals</h3>
 
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-3 md:grid-cols-2">
                 {activeDevotionals.length === 0 && (
-                  <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+                  <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                     No active devotionals. Create one manually or from a sermon note.
                   </div>
                 )}
@@ -1774,12 +1774,12 @@ export default function BiblePage() {
                   <button
                     key={devotional.id}
                     onClick={() => setSelectedDevotional(devotional)}
-                    className="rounded-2xl bg-neutral-900 p-5 text-left hover:bg-neutral-800"
+                    className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5 text-left hover:bg-neutral-800"
                   >
                     <p className="text-sm text-neutral-400">
                       {new Date(devotional.devotionalDate).toLocaleDateString("en-ZA")}
                     </p>
-                    <h3 className="text-xl font-bold">{devotional.title}</h3>
+                    <h3 className="text-lg font-bold sm:text-xl">{devotional.title}</h3>
                     {devotional.seriesName && (
                       <p className="text-sm text-neutral-400">
                         Series: {devotional.seriesName}
@@ -1797,11 +1797,11 @@ export default function BiblePage() {
             </div>
 
             <div>
-              <h3 className="mb-3 text-xl font-bold">Archived Devotionals</h3>
+              <h3 className="mb-3 text-lg font-bold sm:text-xl">Archived Devotionals</h3>
 
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-3 md:grid-cols-2">
                 {archivedDevotionals.length === 0 && (
-                  <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+                  <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                     No archived devotionals yet.
                   </div>
                 )}
@@ -1810,13 +1810,13 @@ export default function BiblePage() {
                   <button
                     key={devotional.id}
                     onClick={() => setSelectedDevotional(devotional)}
-                    className="rounded-2xl bg-neutral-900 p-5 text-left opacity-80 hover:bg-neutral-800"
+                    className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5 text-left opacity-80 hover:bg-neutral-800"
                   >
                     <p className="text-sm text-neutral-400">
                       {new Date(devotional.devotionalDate).toLocaleDateString("en-ZA")}
                       {devotional.completedAt ? " • Completed" : " • Archived"}
                     </p>
-                    <h3 className="text-xl font-bold">{devotional.title}</h3>
+                    <h3 className="text-lg font-bold sm:text-xl">{devotional.title}</h3>
                     {devotional.seriesName && (
                       <p className="text-sm text-neutral-400">
                         Series: {devotional.seriesName}
@@ -1837,12 +1837,12 @@ export default function BiblePage() {
 
         {activeDockTab === "record" && (
           <section>
-            <h2 className="mb-2 text-2xl font-bold">Record</h2>
-            <p className="mb-6 text-neutral-400">
+            <h2 className="mb-2 text-lg font-bold sm:text-xl sm:text-2xl">Record</h2>
+            <p className="mb-4 sm:mb-6 text-neutral-400">
               Upload sermon recordings or transcribe live while someone is speaking.
             </p>
 
-            <div className="mb-4 rounded-2xl bg-neutral-900 p-6">
+            <div className="mb-4 rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <h3 className="mb-3 text-lg font-bold">Upload Recording</h3>
               <input
                 type="file"
@@ -1858,21 +1858,21 @@ export default function BiblePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl bg-neutral-900 p-6">
+            <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <h3 className="mb-3 text-lg font-bold">Live Transcription</h3>
 
               <div className="mb-4 flex flex-wrap gap-2">
                 {!isListening ? (
                   <button
                     onClick={startLiveTranscription}
-                    className="rounded-xl bg-red-500 px-4 py-3 font-semibold"
+                    className="rounded-xl bg-red-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                   >
                     🎙 Start Live Transcription
                   </button>
                 ) : (
                   <button
                     onClick={stopLiveTranscription}
-                    className="rounded-xl bg-white px-4 py-3 font-semibold text-black"
+                    className="rounded-xl bg-white px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                   >
                     Stop
                   </button>
@@ -1881,7 +1881,7 @@ export default function BiblePage() {
                 <button
                   onClick={addTranscriptToNewNote}
                   disabled={!recordingText}
-                  className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black disabled:opacity-40"
+                  className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black disabled:opacity-40"
                 >
                   Save as Note
                 </button>
@@ -1889,14 +1889,14 @@ export default function BiblePage() {
                 <button
                   onClick={clearLiveTranscript}
                   disabled={!recordingText}
-                  className="rounded-xl bg-neutral-700 px-4 py-3 font-semibold disabled:opacity-40"
+                  className="rounded-xl bg-neutral-700 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold disabled:opacity-40"
                 >
                   Clear
                 </button>
               </div>
 
-              <div className="min-h-52 rounded-xl bg-neutral-800 p-4">
-                <div className="mb-2 flex items-center justify-between gap-3">
+              <div className="min-h-40 sm:min-h-52 rounded-xl bg-neutral-800 p-3 sm:p-4">
+                <div className="mb-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <h4 className="font-semibold">Live Transcript</h4>
                   {isListening && (
                     <span className="rounded-full bg-red-500 px-2 py-1 text-xs font-semibold">
@@ -1914,13 +1914,13 @@ export default function BiblePage() {
         )}
 
         {selectedNote && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-neutral-900 p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <p className="text-sm text-neutral-400">
                 {new Date(selectedNote.createdAt).toLocaleDateString("en-ZA")}
               </p>
 
-              <h2 className="mb-2 text-2xl font-bold">
+              <h2 className="mb-2 text-lg font-bold sm:text-xl sm:text-2xl">
                 {selectedNote.sermonTitle}
               </h2>
 
@@ -1961,7 +1961,7 @@ export default function BiblePage() {
                       href={selectedNote.pdfLink}
                       target="_blank"
                       rel="noreferrer"
-                      className="mb-3 inline-block rounded-xl bg-red-500 px-4 py-2 font-semibold text-white"
+                      className="mb-3 inline-block rounded-xl bg-red-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-white"
                     >
                       Open PDF Link
                     </a>
@@ -1983,7 +1983,7 @@ export default function BiblePage() {
                   {selectedPdfPreviewUrl && (
                     <iframe
                       src={selectedPdfPreviewUrl}
-                      className="h-[70vh] w-full rounded-xl bg-white"
+                      className="h-[60vh] sm:h-[70vh] w-full rounded-xl bg-white"
                     />
                   )}
                 </div>
@@ -2037,14 +2037,14 @@ export default function BiblePage() {
               <div className="grid gap-2 sm:grid-cols-3">
                 <button
                   onClick={() => openEditNoteForm(selectedNote)}
-                  className="rounded-xl bg-blue-500 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-blue-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Edit
                 </button>
 
                 <button
                   onClick={() => deleteNote(selectedNote.id)}
-                  className="rounded-xl bg-red-500 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-red-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Delete
                 </button>
@@ -2054,7 +2054,7 @@ export default function BiblePage() {
                     setSelectedNote(null);
                     setSelectedPdfPreviewUrl("");
                   }}
-                  className="rounded-xl bg-white px-4 py-3 font-semibold text-black"
+                  className="rounded-xl bg-white px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Close
                 </button>
@@ -2064,15 +2064,15 @@ export default function BiblePage() {
         )}
 
         {isNoteFormOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-neutral-900 p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <input
                 value={noteForm.sermonTitle}
                 onChange={(event) =>
                   setNoteForm({ ...noteForm, sermonTitle: event.target.value })
                 }
                 placeholder="Sermon Title"
-                className="mb-4 w-full rounded-xl bg-transparent p-1 text-2xl font-bold outline-none placeholder:text-neutral-500"
+                className="mb-4 w-full rounded-xl bg-transparent p-1 text-lg font-bold sm:text-xl sm:text-2xl outline-none placeholder:text-neutral-500"
               />
 
               <label className="mb-2 block text-sm text-neutral-400">
@@ -2120,7 +2120,7 @@ export default function BiblePage() {
                   setNoteForm({ ...noteForm, body: event.target.value })
                 }
                 placeholder="Start typing your sermon notes..."
-                className="mb-3 min-h-64 w-full rounded-xl bg-neutral-800 p-3 outline-none"
+                className="mb-3 min-h-48 sm:min-h-64 w-full rounded-xl bg-neutral-800 p-3 outline-none"
               />
 
               <ScriptureActionPanel
@@ -2153,7 +2153,7 @@ export default function BiblePage() {
               {pdfPreviewUrl && (
                 <iframe
                   src={pdfPreviewUrl}
-                  className="mb-4 h-96 w-full rounded-xl bg-white"
+                  className="mb-4 h-72 sm:h-96 w-full rounded-xl bg-white"
                 />
               )}
 
@@ -2208,7 +2208,7 @@ export default function BiblePage() {
                 <button
                   onClick={saveNote}
                   disabled={isUploadingRecording}
-                  className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black disabled:opacity-50"
+                  className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black disabled:opacity-50"
                 >
                   {isUploadingRecording ? "Uploading..." : "Save Note"}
                 </button>
@@ -2220,7 +2220,7 @@ export default function BiblePage() {
                     setNoteForm(emptyNoteForm);
                     setPdfPreviewUrl("");
                   }}
-                  className="rounded-xl bg-neutral-700 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Cancel
                 </button>
@@ -2230,9 +2230,9 @@ export default function BiblePage() {
         )}
 
         {selectedBibleVerse && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-5">
-              <h2 className="mb-2 text-xl font-bold">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
+              <h2 className="mb-2 text-lg font-bold sm:text-xl">
                 {selectedBibleVerse.reference}
               </h2>
 
@@ -2305,9 +2305,9 @@ export default function BiblePage() {
         )}
 
         {scriptureModalReference && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-5">
-              <h2 className="mb-3 text-xl font-bold">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
+              <h2 className="mb-3 text-lg font-bold sm:text-xl">
                 📖 {scriptureModalReference}
               </h2>
 
@@ -2366,9 +2366,9 @@ export default function BiblePage() {
         )}
 
         {previousSermonsReference && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-5">
-              <h2 className="mb-2 text-xl font-bold">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[80vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
+              <h2 className="mb-2 text-lg font-bold sm:text-xl">
                 🗂 Previous Sermons
               </h2>
 
@@ -2390,7 +2390,7 @@ export default function BiblePage() {
                       setPreviousSermonsReference("");
                       setSelectedNote(note);
                     }}
-                    className="w-full rounded-xl bg-neutral-800 p-4 text-left hover:bg-neutral-700"
+                    className="w-full rounded-xl bg-neutral-800 p-3 sm:p-4 text-left hover:bg-neutral-700"
                   >
                     <p className="text-xs text-neutral-400">
                       {new Date(note.createdAt).toLocaleDateString("en-ZA")}
@@ -2423,12 +2423,12 @@ export default function BiblePage() {
         )}
 
         {selectedDevotional && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-neutral-900 p-6">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <p className="text-sm text-neutral-400">
                 {new Date(selectedDevotional.devotionalDate).toLocaleDateString("en-ZA")}
               </p>
-              <h2 className="mb-2 text-2xl font-bold">{selectedDevotional.title}</h2>
+              <h2 className="mb-2 text-lg font-bold sm:text-xl sm:text-2xl">{selectedDevotional.title}</h2>
               {selectedDevotional.seriesName && (
                 <p className="mb-3 rounded-xl bg-neutral-800 px-3 py-2 text-sm text-neutral-300">
                   Series: {selectedDevotional.seriesName}
@@ -2448,7 +2448,7 @@ export default function BiblePage() {
               {selectedDevotional.body && (
                 <div className="mb-4">
                   <h3 className="mb-2 font-semibold">Reading</h3>
-                  <p className="whitespace-pre-wrap rounded-xl bg-neutral-800 p-4 text-neutral-100">
+                  <p className="whitespace-pre-wrap rounded-xl bg-neutral-800 p-3 sm:p-4 text-neutral-100">
                     {selectedDevotional.body}
                   </p>
                 </div>
@@ -2457,7 +2457,7 @@ export default function BiblePage() {
               {selectedDevotional.reflectionQuestion && (
                 <div className="mb-4">
                   <h3 className="mb-2 font-semibold">Reflection Question</h3>
-                  <p className="whitespace-pre-wrap rounded-xl bg-neutral-800 p-4 text-neutral-100">
+                  <p className="whitespace-pre-wrap rounded-xl bg-neutral-800 p-3 sm:p-4 text-neutral-100">
                     {selectedDevotional.reflectionQuestion}
                   </p>
                 </div>
@@ -2466,7 +2466,7 @@ export default function BiblePage() {
               {selectedDevotional.prayer && (
                 <div className="mb-4">
                   <h3 className="mb-2 font-semibold">Prayer</h3>
-                  <p className="whitespace-pre-wrap rounded-xl bg-neutral-800 p-4 text-neutral-100">
+                  <p className="whitespace-pre-wrap rounded-xl bg-neutral-800 p-3 sm:p-4 text-neutral-100">
                     {selectedDevotional.prayer}
                   </p>
                 </div>
@@ -2476,7 +2476,7 @@ export default function BiblePage() {
                 {!selectedDevotional.completedAt && (
                   <button
                     onClick={() => markDevotionalComplete(selectedDevotional)}
-                    className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black"
+                    className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                   >
                     Complete
                   </button>
@@ -2484,19 +2484,19 @@ export default function BiblePage() {
 
                 <button
                   onClick={() => openEditDevotionalForm(selectedDevotional)}
-                  className="rounded-xl bg-blue-500 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-blue-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => deleteDevotional(selectedDevotional.id)}
-                  className="rounded-xl bg-red-500 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-red-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Delete
                 </button>
                 <button
                   onClick={() => setSelectedDevotional(null)}
-                  className="rounded-xl bg-white px-4 py-3 font-semibold text-black"
+                  className="rounded-xl bg-white px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Close
                 </button>
@@ -2506,9 +2506,9 @@ export default function BiblePage() {
         )}
 
         {isDevotionalFormOpen && (
-          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-neutral-900 p-6">
-              <h2 className="mb-4 text-2xl font-bold">
+          <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
+              <h2 className="mb-4 text-lg font-bold sm:text-xl sm:text-2xl">
                 {editingDevotional ? "Edit Devotional" : "New Devotional"}
               </h2>
 
@@ -2559,7 +2559,7 @@ export default function BiblePage() {
                   setDevotionalForm({ ...devotionalForm, body: event.target.value })
                 }
                 placeholder="Write the devotional reading..."
-                className="mb-4 min-h-52 w-full rounded-xl bg-neutral-800 p-3 outline-none"
+                className="mb-4 min-h-40 sm:min-h-52 w-full rounded-xl bg-neutral-800 p-3 outline-none"
               />
 
               <label className="mb-2 block text-sm text-neutral-400">
@@ -2590,7 +2590,7 @@ export default function BiblePage() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <button
                   onClick={saveDevotional}
-                  className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black"
+                  className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Save Devotional
                 </button>
@@ -2600,7 +2600,7 @@ export default function BiblePage() {
                     setEditingDevotional(null);
                     setDevotionalForm(emptyDevotionalForm);
                   }}
-                  className="rounded-xl bg-neutral-700 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Cancel
                 </button>
@@ -2612,7 +2612,7 @@ export default function BiblePage() {
         <div className="fixed bottom-4 left-1/2 z-40 flex w-[92%] max-w-2xl -translate-x-1/2 justify-around rounded-2xl bg-neutral-900 p-3 shadow-xl ring-1 ring-neutral-800">
           <button
             onClick={() => setActiveDockTab("bible")}
-            className={`rounded-xl px-4 py-2 ${
+            className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
               activeDockTab === "bible" ? "bg-white text-black" : ""
             }`}
           >
@@ -2621,7 +2621,7 @@ export default function BiblePage() {
 
           <button
             onClick={() => setActiveDockTab("archive")}
-            className={`rounded-xl px-4 py-2 ${
+            className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
               activeDockTab === "archive" ? "bg-white text-black" : ""
             }`}
           >
@@ -2630,7 +2630,7 @@ export default function BiblePage() {
 
           <button
             onClick={() => setActiveDockTab("devotionals")}
-            className={`rounded-xl px-4 py-2 ${
+            className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
               activeDockTab === "devotionals" ? "bg-white text-black" : ""
             }`}
           >
@@ -2639,7 +2639,7 @@ export default function BiblePage() {
 
           <button
             onClick={() => setActiveDockTab("notes")}
-            className={`rounded-xl px-4 py-2 ${
+            className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
               activeDockTab === "notes" ? "bg-white text-black" : ""
             }`}
           >
@@ -2648,7 +2648,7 @@ export default function BiblePage() {
 
           <button
             onClick={() => setActiveDockTab("record")}
-            className={`rounded-xl px-4 py-2 ${
+            className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base ${
               activeDockTab === "record" ? "bg-white text-black" : ""
             }`}
           >

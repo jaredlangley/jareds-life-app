@@ -265,6 +265,8 @@ export default function LifeApp() {
   const [currentDisplayDateTime, setCurrentDisplayDateTime] = useState(
     getCurrentDisplayDateTime()
   );
+  const [notificationPermission, setNotificationPermission] = useState("default");
+  const [lastNotificationMessage, setLastNotificationMessage] = useState("");
 
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [selectedRoutine, setSelectedRoutine] = useState<RoutineItem | null>(
@@ -292,6 +294,49 @@ export default function LifeApp() {
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    if ("Notification" in window) {
+      setNotificationPermission(Notification.permission);
+    }
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const today = new Date().toISOString().slice(0, 10);
+
+      events
+        .filter((event) => event.date === today)
+        .filter((event) => shouldNotifyCategory(event.category))
+        .forEach((event) => {
+          const minutesUntilEvent = getMinutesUntilEvent(event);
+
+          if (minutesUntilEvent === 10) {
+            const key = `notification-${event.id}-10`;
+            if (!hasNotificationAlreadySent(key)) {
+              showNotification(
+                `${event.title} in 10 minutes`,
+                `${event.startTime} - ${event.endTime}`
+              );
+              markNotificationAsSent(key);
+            }
+          }
+
+          if (minutesUntilEvent === 0) {
+            const key = `notification-${event.id}-start`;
+            if (!hasNotificationAlreadySent(key)) {
+              showNotification(
+                `${event.title} is starting now`,
+                `${event.startTime} - ${event.endTime}`
+              );
+              markNotificationAsSent(key);
+            }
+          }
+        });
+    }, 30000);
+
+    return () => clearInterval(interval);
+  }, [events]);
 
   async function getUserId() {
     const {
@@ -357,6 +402,52 @@ export default function LifeApp() {
     );
 
     alert("Event synced to Google Calendar.");
+  }
+
+  async function enableNotifications() {
+    if (!("Notification" in window)) {
+      alert("This browser does not support notifications.");
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+    setNotificationPermission(permission);
+
+    if (permission === "granted") {
+      showNotification("Notifications enabled", "You will receive reminders for upcoming events.");
+    } else {
+      alert("Notifications were not enabled.");
+    }
+  }
+
+  function showNotification(title: string, body: string) {
+    setLastNotificationMessage(`${title}: ${body}`);
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification(title, {
+        body,
+        icon: "/favicon.ico",
+      });
+    }
+  }
+
+  function shouldNotifyCategory(category: Category) {
+    return ["Work", "Church", "Rehearsal", "Meeting", "Youth"].includes(category);
+  }
+
+  function getMinutesUntilEvent(event: EventItem) {
+    const eventDateTime = new Date(`${event.date}T${event.startTime}:00`);
+    const now = new Date();
+
+    return Math.round((eventDateTime.getTime() - now.getTime()) / 60000);
+  }
+
+  function hasNotificationAlreadySent(key: string) {
+    return localStorage.getItem(key) === "sent";
+  }
+
+  function markNotificationAsSent(key: string) {
+    localStorage.setItem(key, "sent");
   }
 
   async function loadData() {
@@ -870,8 +961,8 @@ export default function LifeApp() {
   if (isLoadingData) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-neutral-950 text-white">
-        <div className="rounded-2xl bg-neutral-900 p-6 text-center">
-          <h1 className="text-2xl font-bold">Loading Life App...</h1>
+        <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-center">
+          <h1 className="text-lg font-bold sm:text-xl sm:text-2xl">Loading Life App...</h1>
           <p className="mt-2 text-neutral-400">Getting your cloud data</p>
         </div>
       </main>
@@ -879,40 +970,40 @@ export default function LifeApp() {
   }
 
   return (
-    <main className="min-h-screen bg-neutral-950 p-4 text-white">
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <main className="min-h-screen bg-neutral-950 px-3 py-4 text-white sm:p-4">
+      <div className="mx-auto w-full max-w-6xl">
+        <header className="mb-4 sm:mb-6 flex flex-col gap-3 sm:gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold">Life App</h1>
+            <h1 className="text-lg font-bold sm:text-xl sm:text-2xl sm:text-3xl">Life App</h1>
             <p className="text-neutral-400">
               Fixed events + automatic daily routines
             </p>
           </div>
 
-          <div className="rounded-2xl bg-neutral-900 px-4 py-3 text-sm font-semibold text-neutral-200">
+          <div className="rounded-2xl bg-neutral-900 px-3 py-3 text-sm sm:px-4 sm:text-base text-sm font-semibold text-neutral-200">
             {currentDisplayDateTime}
           </div>
 
           <nav className="flex gap-2">
-            <Link href="/" className="rounded-xl bg-white px-4 py-2 text-black">
+            <Link href="/" className="rounded-xl bg-white px-3 py-2 text-sm text-black sm:px-4 sm:text-base">
               Life
             </Link>
-            <Link href="/church" className="rounded-xl bg-neutral-800 px-4 py-2">
+            <Link href="/church" className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base">
               Church
             </Link>
-            <Link href="/bible" className="rounded-xl bg-neutral-800 px-4 py-2">
+            <Link href="/bible" className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base">
               Bible
             </Link>
           </nav>
         </header>
 
-        <section className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <section className="mb-4 sm:mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {(["day", "week", "month", "routines"] as const).map((item) => (
               <button
                 key={item}
                 onClick={() => setView(item)}
-                className={`rounded-xl px-4 py-2 capitalize ${
+                className={`rounded-xl px-3 py-2 text-sm sm:px-4 sm:text-base capitalize ${
                   view === item ? "bg-white text-black" : "bg-neutral-800"
                 }`}
               >
@@ -926,7 +1017,7 @@ export default function LifeApp() {
               <>
                 <button
                   onClick={goPrevious}
-                  className="rounded-xl bg-neutral-800 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-neutral-800 px-3 py-2 text-sm font-semibold sm:px-4 sm:text-base"
                 >
                   ←
                 </button>
@@ -935,12 +1026,12 @@ export default function LifeApp() {
                   type="date"
                   value={selectedDate}
                   onChange={(event) => setSelectedDate(event.target.value)}
-                  className="rounded-xl bg-neutral-800 px-4 py-2"
+                  className="rounded-xl bg-neutral-800 px-3 py-2 text-sm sm:px-4 sm:text-base"
                 />
 
                 <button
                   onClick={goNext}
-                  className="rounded-xl bg-neutral-800 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-neutral-800 px-3 py-2 text-sm font-semibold sm:px-4 sm:text-base"
                 >
                   →
                 </button>
@@ -950,22 +1041,43 @@ export default function LifeApp() {
             {view === "routines" ? (
               <button
                 onClick={openAddRoutineForm}
-                className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                className="rounded-xl bg-green-500 px-3 py-2 text-sm font-semibold text-black sm:px-4 sm:text-base"
               >
                 + Add Routine
               </button>
             ) : (
               <>
                 <button
+                  onClick={enableNotifications}
+                  title={
+                    notificationPermission === "granted"
+                      ? "Notifications are on"
+                      : "Enable notifications"
+                  }
+                  aria-label={
+                    notificationPermission === "granted"
+                      ? "Notifications are on"
+                      : "Enable notifications"
+                  }
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-semibold ${
+                    notificationPermission === "granted"
+                      ? "bg-yellow-500 text-black"
+                      : "bg-neutral-800 text-white"
+                  }`}
+                >
+                  🔔
+                </button>
+
+                <button
                   onClick={connectGoogleCalendar}
-                  className="rounded-xl bg-blue-500 px-4 py-2 font-semibold text-white"
+                  className="rounded-xl bg-blue-500 px-3 py-2 text-sm font-semibold text-white sm:px-4 sm:text-base"
                 >
                   Connect Google Calendar
                 </button>
 
                 <button
                   onClick={openAddEventForm}
-                  className="rounded-xl bg-green-500 px-4 py-2 font-semibold text-black"
+                  className="rounded-xl bg-green-500 px-3 py-2 text-sm font-semibold text-black sm:px-4 sm:text-base"
                 >
                   + Add Event
                 </button>
@@ -975,20 +1087,27 @@ export default function LifeApp() {
         </section>
 
         {view !== "routines" && (
-          <section className="mb-6 rounded-2xl bg-neutral-900 p-4">
+          <section className="mb-4 sm:mb-6 rounded-2xl bg-neutral-900 p-4">
             <p className="text-sm text-neutral-400">Viewing</p>
-            <h2 className="text-xl font-bold">{getViewTitle()}</h2>
+            <h2 className="text-lg font-bold sm:text-xl">{getViewTitle()}</h2>
+          </section>
+        )}
+
+        {lastNotificationMessage && (
+          <section className="mb-4 rounded-2xl bg-yellow-500 p-3 text-sm text-black sm:mb-4 sm:mb-6 sm:p-4 sm:text-base">
+            <p className="text-sm font-semibold">Latest Notification</p>
+            <p>{lastNotificationMessage}</p>
           </section>
         )}
 
         {view === "day" && (
           <section className="space-y-6">
             <div>
-              <h2 className="mb-3 text-xl font-bold">Today&apos;s Full Plan</h2>
+              <h2 className="mb-3 text-lg font-bold sm:text-xl">Today&apos;s Full Plan</h2>
 
               <div className="space-y-3">
                 {combinedDayPlan.length === 0 && (
-                  <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+                  <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                     No events or routines for this day yet.
                   </div>
                 )}
@@ -1009,7 +1128,7 @@ export default function LifeApp() {
                       }
                       className="w-full rounded-2xl bg-neutral-900 p-4 text-left hover:bg-neutral-800"
                     >
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-3 sm:gap-4">
                         <div className={`h-16 w-2 rounded-full ${color}`} />
 
                         <div className="flex-1">
@@ -1030,8 +1149,8 @@ export default function LifeApp() {
               </div>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-2xl bg-neutral-900 p-5">
+            <div className="grid gap-3 md:grid-cols-2">
+              <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
                 <h2 className="mb-3 text-lg font-bold">Fixed Events</h2>
 
                 <div className="space-y-2">
@@ -1056,7 +1175,7 @@ export default function LifeApp() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-neutral-900 p-5">
+              <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-5">
                 <h2 className="mb-3 text-lg font-bold">Automatic Routines</h2>
 
                 <div className="space-y-2">
@@ -1215,15 +1334,15 @@ export default function LifeApp() {
         {view === "routines" && (
           <section>
             <div className="mb-4">
-              <h2 className="text-2xl font-bold">Automatic Routines</h2>
+              <h2 className="text-lg font-bold sm:text-xl sm:text-2xl">Automatic Routines</h2>
               <p className="text-neutral-400">
                 These appear in your day automatically. Your calendar stays for fixed commitments.
               </p>
             </div>
 
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-3 md:grid-cols-2">
               {routines.length === 0 && (
-                <div className="rounded-2xl bg-neutral-900 p-6 text-neutral-400">
+                <div className="rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6 text-neutral-400">
                   No routines yet.
                 </div>
               )}
@@ -1235,13 +1354,13 @@ export default function LifeApp() {
                   <button
                     key={routine.id}
                     onClick={() => setSelectedRoutine(routine)}
-                    className="rounded-2xl bg-neutral-900 p-5 text-left hover:bg-neutral-800"
+                    className="rounded-2xl bg-neutral-900 p-4 text-left hover:bg-neutral-800 sm:p-4 sm:p-5"
                   >
                     <div className={`mb-3 h-2 rounded ${routineCategoryColors[routine.category]}`} />
                     <p className="text-sm text-neutral-400">
                       {routine.startTime} - {routine.endTime}
                     </p>
-                    <h3 className="text-xl font-bold">{routine.title}</h3>
+                    <h3 className="text-lg font-bold sm:text-xl">{routine.title}</h3>
                     <p className="mb-3 text-neutral-400">{routine.category}</p>
                     <p className="text-sm text-neutral-400">
                       Days: {routine.days.join(", ")}
@@ -1253,10 +1372,10 @@ export default function LifeApp() {
         )}
 
         {selectedEvent && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <div className={`mb-4 h-2 rounded ${eventCategoryColors[selectedEvent.category]}`} />
-              <h2 className="mb-1 text-2xl font-bold">{selectedEvent.title}</h2>
+              <h2 className="mb-1 text-lg font-bold sm:text-xl sm:text-2xl">{selectedEvent.title}</h2>
               <p className="mb-2 text-neutral-400">
                 {selectedEvent.date} • {selectedEvent.startTime} - {selectedEvent.endTime}
               </p>
@@ -1316,7 +1435,7 @@ export default function LifeApp() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <button
                   onClick={() => syncEventToGoogle(selectedEvent)}
-                  className="rounded-xl bg-blue-500 px-4 py-2 font-semibold text-white"
+                  className="rounded-xl bg-blue-500 px-3 py-2 text-sm font-semibold text-white sm:px-4 sm:text-base"
                 >
                   {selectedEvent.syncedToGoogle
                     ? "Update Google Calendar"
@@ -1325,21 +1444,21 @@ export default function LifeApp() {
 
                 <button
                   onClick={() => openEditEventForm(selectedEvent)}
-                  className="rounded-xl bg-neutral-700 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Edit
                 </button>
 
                 <button
                   onClick={() => deleteEvent(selectedEvent.id)}
-                  className="rounded-xl bg-red-500 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-red-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Delete
                 </button>
 
                 <button
                   onClick={() => setSelectedEvent(null)}
-                  className="rounded-xl bg-white px-4 py-2 font-semibold text-black"
+                  className="rounded-xl bg-white px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Close
                 </button>
@@ -1349,10 +1468,10 @@ export default function LifeApp() {
         )}
 
         {selectedRoutine && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-6">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
               <div className={`mb-4 h-2 rounded ${routineCategoryColors[selectedRoutine.category]}`} />
-              <h2 className="mb-1 text-2xl font-bold">{selectedRoutine.title}</h2>
+              <h2 className="mb-1 text-lg font-bold sm:text-xl sm:text-2xl">{selectedRoutine.title}</h2>
               <p className="mb-2 text-neutral-400">
                 {selectedRoutine.startTime} - {selectedRoutine.endTime}
               </p>
@@ -1367,21 +1486,21 @@ export default function LifeApp() {
               <div className="grid gap-2 sm:grid-cols-3">
                 <button
                   onClick={() => openEditRoutineForm(selectedRoutine)}
-                  className="rounded-xl bg-blue-500 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-blue-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Edit
                 </button>
 
                 <button
                   onClick={() => deleteRoutine(selectedRoutine.id)}
-                  className="rounded-xl bg-red-500 px-4 py-2 font-semibold"
+                  className="rounded-xl bg-red-500 px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Delete
                 </button>
 
                 <button
                   onClick={() => setSelectedRoutine(null)}
-                  className="rounded-xl bg-white px-4 py-2 font-semibold text-black"
+                  className="rounded-xl bg-white px-3 py-2 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Close
                 </button>
@@ -1391,9 +1510,9 @@ export default function LifeApp() {
         )}
 
         {isEventFormOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-6">
-              <h2 className="mb-4 text-2xl font-bold">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
+              <h2 className="mb-4 text-lg font-bold sm:text-xl sm:text-2xl">
                 {editingEvent ? "Edit Event" : "Add Fixed Event"}
               </h2>
 
@@ -1495,7 +1614,7 @@ export default function LifeApp() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <button
                   onClick={saveEvent}
-                  className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black"
+                  className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Save Event
                 </button>
@@ -1505,7 +1624,7 @@ export default function LifeApp() {
                     setIsEventFormOpen(false);
                     setEditingEvent(null);
                   }}
-                  className="rounded-xl bg-neutral-700 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Cancel
                 </button>
@@ -1515,9 +1634,9 @@ export default function LifeApp() {
         )}
 
         {isRoutineFormOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-6">
-              <h2 className="mb-4 text-2xl font-bold">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 sm:p-4">
+            <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-neutral-900 p-4 sm:p-4 sm:p-6">
+              <h2 className="mb-4 text-lg font-bold sm:text-xl sm:text-2xl">
                 {editingRoutine ? "Edit Routine" : "Add Automatic Routine"}
               </h2>
 
@@ -1589,7 +1708,7 @@ export default function LifeApp() {
               <div className="grid gap-2 sm:grid-cols-2">
                 <button
                   onClick={saveRoutine}
-                  className="rounded-xl bg-green-500 px-4 py-3 font-semibold text-black"
+                  className="rounded-xl bg-green-500 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold text-black"
                 >
                   Save Routine
                 </button>
@@ -1599,7 +1718,7 @@ export default function LifeApp() {
                     setIsRoutineFormOpen(false);
                     setEditingRoutine(null);
                   }}
-                  className="rounded-xl bg-neutral-700 px-4 py-3 font-semibold"
+                  className="rounded-xl bg-neutral-700 px-3 py-3 text-sm sm:px-4 sm:text-base font-semibold"
                 >
                   Cancel
                 </button>
